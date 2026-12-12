@@ -14,3 +14,4 @@ jobs:
         working-directory: purplewand
       - uses: actions/upload-artifact@v4
         with: { name: purplewand-jar, path: purplewand/build/libs/*.jar }
+# end
