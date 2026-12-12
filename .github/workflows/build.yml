@@ -1,17 +1,43 @@
 name: build
-on: [workflow_dispatch, push]
+
+on:
+  workflow_dispatch:
+  push:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - run: unzip -q purplewand.zip
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '25' }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: current }
-      - run: gradle build --no-daemon
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract project
+        run: unzip -q purplewand.zip
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Fix NeoForge version
         working-directory: purplewand
-      - uses: actions/upload-artifact@v4
-        with: { name: purplewand-jar, path: purplewand/build/libs/*.jar }
-# end
+        run: |
+          sed -i 's/26.1.2.+/26.1.2/g' gradle.properties
+          sed -i 's/26.1.2.+/26.1.2/g' build.gradle
+
+      - name: Build
+        run: gradle build --no-daemon
+        working-directory: purplewand
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: purplewand-jar
+          path: purplewand/build/libs/*.jar
