@@ -13,9 +13,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project
-        
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
