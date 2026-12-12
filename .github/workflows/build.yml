@@ -25,16 +25,14 @@ jobs:
           gradle-version: current
 
       - name: Fix NeoForge version
-        working-directory: purplewand
         run: |
           sed -i 's/^neo_version=.*/neo_version=26.1.2.130/' gradle.properties
 
       - name: Build mod
         run: gradle build --no-daemon
-        working-directory: purplewand
 
       - name: Upload mod
         uses: actions/upload-artifact@v4
         with:
           name: purplewand-jar
-          path: purplewand/build/libs/*.jar
+          path: build/libs/*.jar
